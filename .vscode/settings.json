@@ -1,0 +1,4 @@
+{
+    "flutter-preview.port": 8080,
+    "flutter-preview.target": "lib/main.dart"
+}
