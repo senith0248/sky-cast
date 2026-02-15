@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'screens/home_screen.dart';
+import 'package:skycast/screens/login_screen.dart';
+
 
 void main() {
   runApp(const SkycastApp());
@@ -33,7 +34,7 @@ class SkycastApp extends StatelessWidget {
       // Automatically follows phone theme
       themeMode: ThemeMode.system,
 
-      home: const HomeScreen(),
+      home: LoginScreen(),
     );
   }
 }

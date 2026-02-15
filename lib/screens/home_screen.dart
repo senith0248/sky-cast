@@ -1,4 +1,8 @@
 import 'package:flutter/material.dart';
+import 'forecast_screen.dart';
+import 'saved_screen.dart';
+import 'settings_screen.dart';
+
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
 
@@ -111,6 +115,31 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
           },
         ),
       ),
+      bottomNavigationBar: NavigationBar(
+  selectedIndex: 0, // Home
+  onDestinationSelected: (index) {
+    if (index == 0) return;
+
+    final pages = [
+      const HomeScreen(),
+      const ForecastScreen(),
+      const SavedScreen(),
+      const SettingsScreen(),
+    ];
+
+    Navigator.pushReplacement(
+      context,
+      MaterialPageRoute(builder: (_) => pages[index]),
+    );
+  },
+  destinations: const [
+    NavigationDestination(icon: Icon(Icons.home_outlined), label: "Home"),
+    NavigationDestination(icon: Icon(Icons.calendar_month_outlined), label: "Forecast"),
+    NavigationDestination(icon: Icon(Icons.bookmark_outline), label: "Saved"),
+    NavigationDestination(icon: Icon(Icons.settings_outlined), label: "Settings"),
+  ],
+),
+
     );
   }
 }
