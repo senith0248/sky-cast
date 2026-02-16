@@ -5,65 +5,137 @@ class RegisterScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+
     return Scaffold(
-      appBar: AppBar(title: const Text("Register")),
+      // same clean look as login
+      appBar: AppBar(
+        title: const Text(""),
+        backgroundColor: const Color.fromARGB(255, 126, 183, 245),
+
+        //foregroundColor: theme.colorScheme.onSurface,
+        elevation: 0,
+        scrolledUnderElevation: 0,
+      ),
+
       body: Padding(
         padding: const EdgeInsets.all(20),
         child: ListView(
           children: [
-            const Text("Create Account", style: TextStyle(fontSize: 26, fontWeight: FontWeight.bold)),
-            const SizedBox(height: 25),
+            const SizedBox(height: 20),
 
-            const TextField(
+            Text(
+              "Create Account",
+              style: theme.textTheme.headlineMedium?.copyWith(
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+
+            const SizedBox(height: 30),
+
+            // FULL NAME
+            TextField(
               decoration: InputDecoration(
                 labelText: "Full Name",
-                border: OutlineInputBorder(),
-                prefixIcon: Icon(Icons.person),
+                prefixIcon: const Icon(Icons.person_outline),
+                filled: true,
+                fillColor: theme.colorScheme.surfaceContainerLow,
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(14),
+                  borderSide: BorderSide.none,
+                ),
               ),
             ),
-            const SizedBox(height: 15),
+            const SizedBox(height: 16),
 
-            const TextField(
+            // USERNAME (extra field added)
+            TextField(
+              decoration: InputDecoration(
+                labelText: "Username",
+                prefixIcon: const Icon(Icons.badge_outlined),
+                filled: true,
+                fillColor: theme.colorScheme.surfaceContainerLow,
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(14),
+                  borderSide: BorderSide.none,
+                ),
+              ),
+            ),
+            const SizedBox(height: 16),
+
+            // EMAIL
+            TextField(
               decoration: InputDecoration(
                 labelText: "Email",
-                border: OutlineInputBorder(),
-                prefixIcon: Icon(Icons.email),
+                prefixIcon: const Icon(Icons.email_outlined),
+                filled: true,
+                fillColor: theme.colorScheme.surfaceContainerLow,
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(14),
+                  borderSide: BorderSide.none,
+                ),
               ),
             ),
-            const SizedBox(height: 15),
+            const SizedBox(height: 16),
 
-            const TextField(
+            // PASSWORD
+            TextField(
               obscureText: true,
               decoration: InputDecoration(
                 labelText: "Password",
-                border: OutlineInputBorder(),
-                prefixIcon: Icon(Icons.lock),
+                prefixIcon: const Icon(Icons.lock_outline),
+                filled: true,
+                fillColor: theme.colorScheme.surfaceContainerLow,
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(14),
+                  borderSide: BorderSide.none,
+                ),
               ),
             ),
-            const SizedBox(height: 15),
+            const SizedBox(height: 16),
 
-            const TextField(
+            // CONFIRM PASSWORD
+            TextField(
               obscureText: true,
               decoration: InputDecoration(
                 labelText: "Confirm Password",
-                border: OutlineInputBorder(),
-                prefixIcon: Icon(Icons.lock_outline),
+                prefixIcon: const Icon(Icons.lock_outline),
+                filled: true,
+                fillColor: theme.colorScheme.surfaceContainerLow,
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(14),
+                  borderSide: BorderSide.none,
+                ),
               ),
             ),
-            const SizedBox(height: 20),
 
+            const SizedBox(height: 28),
+
+            // REGISTER BUTTON (same style as login)
             SizedBox(
-              width: double.infinity,
+              height: 52,
               child: ElevatedButton(
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: const Color(0xFF4A90E2),
+                  foregroundColor: Colors.white,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(14),
+                  ),
+                ),
                 onPressed: () {
                   ScaffoldMessenger.of(context).showSnackBar(
                     const SnackBar(content: Text("Account created (demo only)")),
                   );
                   Navigator.pop(context);
                 },
-                child: const Text("Register"),
+                child: const Text(
+                  "Register",
+                  style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+                ),
               ),
             ),
+
+            const SizedBox(height: 20),
           ],
         ),
       ),

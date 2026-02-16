@@ -34,7 +34,7 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
 
-    // Sample static content (no API/data passing needed for this assignment stage)
+    
     const location = "Colombo, Sri Lanka";
     const temp = 28;
     const condition = "Sunny";
@@ -49,7 +49,7 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
           IconButton(
             tooltip: "Search location",
             onPressed: () {
-              // No functionality required in this assignment stage.
+             
               ScaffoldMessenger.of(context).showSnackBar(
                 const SnackBar(content: Text("Search is not implemented (layout only).")),
               );
@@ -59,62 +59,69 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
         ],
       ),
       body: SafeArea(
-        child: OrientationBuilder(
-          builder: (context, orientation) {
-            final isLandscape = orientation == Orientation.landscape;
+  child: LayoutBuilder(
+    builder: (context, constraints) {
+      final isWide = constraints.maxWidth >= 700; 
 
-            // Landscape: split into two columns (requirement: different layout on orientation change)
-            if (isLandscape) {
-              return Padding(
-                padding: const EdgeInsets.all(16),
-                child: Row(
-                  children: [
-                    Expanded(
-                      flex: 5,
-                      child: _LeftSummaryPanel(
-                        theme: theme,
-                        location: location,
-                        temp: temp,
-                        condition: condition,
-                        feelsLike: feelsLike,
-                        lastUpdated: lastUpdated,
-                        iconController: _iconController,
-                      ),
-                    ),
-                    const SizedBox(width: 16),
-                    Expanded(
-                      flex: 6,
-                      child: _RightDetailsPanel(theme: theme),
-                    ),
-                  ],
-                ),
-              );
-            }
+      return OrientationBuilder(
+        builder: (context, orientation) {
+          final isLandscape = orientation == Orientation.landscape;
 
-            // Portrait: stacked (classic mobile)
-            return ListView(
+          // for wide screens
+          if (isLandscape || isWide) {
+            return Padding(
               padding: const EdgeInsets.all(16),
-              children: [
-                _TopSummaryCard(
-                  theme: theme,
-                  location: location,
-                  temp: temp,
-                  condition: condition,
-                  feelsLike: feelsLike,
-                  lastUpdated: lastUpdated,
-                  iconController: _iconController,
-                ),
-                const SizedBox(height: 16),
-                _StatsGrid(theme: theme),
-                const SizedBox(height: 16),
-                _HourlyPreview(theme: theme),
-                const SizedBox(height: 16),
-                _DailyPreview(theme: theme),
-              ],
+              child: Row(
+                children: [
+                  Expanded(
+                    flex: 5,
+                    child: _LeftSummaryPanel(
+                      theme: theme,
+                      location: location,
+                      temp: temp,
+                      condition: condition,
+                      feelsLike: feelsLike,
+                      lastUpdated: lastUpdated,
+                      iconController: _iconController,
+                    ),
+                  ),
+                  const SizedBox(width: 16),
+                  Expanded(
+                    flex: 6,
+                    child: _RightDetailsPanel(theme: theme),
+                  ),
+                ],
+              ),
             );
-          },
-        ),
-      ),
+          }
+
+          // ✅ Otherwise (small screen portrait) use stacked layout
+          return ListView(
+            padding: const EdgeInsets.all(16),
+            children: [
+              _TopSummaryCard(
+                theme: theme,
+                location: location,
+                temp: temp,
+                condition: condition,
+                feelsLike: feelsLike,
+                lastUpdated: lastUpdated,
+                iconController: _iconController,
+              ),
+              const SizedBox(height: 16),
+              _StatsGrid(theme: theme),
+              const SizedBox(height: 16),
+              _HourlyPreview(theme: theme),
+              const SizedBox(height: 16),
+              _DailyPreview(theme: theme),
+            ],
+          );
+        },
+      );
+    },
+  ),
+),
+
       bottomNavigationBar: NavigationBar(
   selectedIndex: 0, // Home
   onDestinationSelected: (index) {
@@ -169,6 +176,7 @@ class _TopSummaryCard extends StatelessWidget {
     return Card(
       elevation: 1,
       clipBehavior: Clip.antiAlias,
+      surfaceTintColor: Colors.transparent,
       child: Padding(
         padding: const EdgeInsets.all(16),
         child: Row(
@@ -228,6 +236,7 @@ class _LeftSummaryPanel extends StatelessWidget {
     return Card(
       elevation: 1,
       clipBehavior: Clip.antiAlias,
+      color: Theme.of(context).colorScheme.surfaceContainerLow,
       child: Padding(
         padding: const EdgeInsets.all(20),
         child: Column(
@@ -269,7 +278,7 @@ class _LeftSummaryPanel extends StatelessWidget {
   }
 }
 
-/// Landscape right side: details + lists
+
 class _RightDetailsPanel extends StatelessWidget {
   const _RightDetailsPanel({required this.theme});
   final ThemeData theme;
@@ -288,14 +297,14 @@ class _RightDetailsPanel extends StatelessWidget {
   }
 }
 
-/// 3 stat cards (very Material)
+
 class _StatsGrid extends StatelessWidget {
   const _StatsGrid({required this.theme});
   final ThemeData theme;
 
   @override
   Widget build(BuildContext context) {
-    // Use Wrap so it adapts across widths nicely
+    
     return Wrap(
       spacing: 12,
       runSpacing: 12,
@@ -324,23 +333,29 @@ class _StatCard extends StatelessWidget {
     final theme = Theme.of(context);
 
     return SizedBox(
-      width: 220, // good for phone; Wrap will flow on small screens
-      child: Card(
-        elevation: 1,
-        child: ListTile(
-          leading: Icon(icon),
-          title: Text(label, style: theme.textTheme.titleSmall),
-          trailing: Text(
-            value,
-            style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700),
-          ),
+    width: 220,
+    child: Card(
+      
+      surfaceTintColor: Colors.transparent,
+     
+      color: theme.cardTheme.color,
+      elevation: theme.cardTheme.elevation ?? 1,
+      shape: theme.cardTheme.shape,
+
+      child: ListTile(
+        leading: Icon(icon, color: theme.colorScheme.primary),
+        title: Text(label, style: theme.textTheme.titleSmall),
+        trailing: Text(
+          value,
+          style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700),
         ),
       ),
-    );
+    ),
+  );
   }
 }
 
-/// Horizontal scrollable hourly preview (ticks "scrollable list")
+/// scrollable list
 class _HourlyPreview extends StatelessWidget {
   const _HourlyPreview({required this.theme});
   final ThemeData theme;
@@ -408,12 +423,32 @@ class _HourlyChip extends StatelessWidget {
         borderRadius: BorderRadius.circular(16),
       ),
       child: Column(
+        mainAxisSize: MainAxisSize.min, // prevents overflow
+        mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Text(label, style: theme.textTheme.labelMedium),
-          const SizedBox(height: 8),
-          Icon(icon),
-          const SizedBox(height: 8),
-          Text("$temp°C", style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w700)),
+          Flexible(
+            child: Text(
+              label,
+              style: theme.textTheme.labelMedium,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              textAlign: TextAlign.center,
+            ),
+          ),
+          const SizedBox(height: 6),
+          Flexible(
+            child: Icon(icon, size: 20), // ✅ slightly smaller
+          ),
+          const SizedBox(height: 6),
+          Flexible(
+            child: Text(
+              "$temp°C",
+              style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w700),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              textAlign: TextAlign.center,
+            ),
+          ),
         ],
       ),
     );

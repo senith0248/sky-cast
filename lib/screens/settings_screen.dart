@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import 'home_screen.dart';
 import 'forecast_screen.dart';
 import 'saved_screen.dart';
+import 'login_screen.dart'; 
+import 'package:skycast/main.dart'; 
 
 class SettingsScreen extends StatefulWidget {
   const SettingsScreen({super.key});
@@ -17,12 +19,15 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final isDark = themeModeNotifier.value == ThemeMode.dark;
+
     return Scaffold(
       appBar: AppBar(title: const Text("Settings")),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
           Card(
+            
             child: Padding(
               padding: const EdgeInsets.all(12),
               child: Column(
@@ -50,20 +55,57 @@ class _SettingsScreenState extends State<SettingsScreen> {
               ),
             ),
           ),
+
           const SizedBox(height: 12),
+
+          // Dark Mode toggle
+          Card(
+              surfaceTintColor: Colors.transparent,
+            child: SwitchListTile(
+              value: isDark,
+              onChanged: (v) {
+                themeModeNotifier.value = v ? ThemeMode.dark : ThemeMode.light;
+                setState(() {});
+              },
+              title: const Text("Dark mode"),
+              subtitle: const Text("Switch between light and dark."),
+              secondary: const Icon(Icons.dark_mode_outlined),
+            ),
+          ),
+
+          const SizedBox(height: 12),
+
+          // Logout
+          Card(
+            surfaceTintColor: Colors.transparent,
+            child: ListTile(
+              leading: const Icon(Icons.logout),
+              title: const Text("Logout"),
+              subtitle: const Text("Return to login screen"),
+              onTap: () {
+                Navigator.pushAndRemoveUntil(
+                  context,
+                  MaterialPageRoute(builder: (_) => const LoginScreen()),
+                  (route) => false,
+                );
+              },
+            ),
+          ),
+
+          const SizedBox(height: 12),
+
           const Card(
             child: ListTile(
               leading: Icon(Icons.info_outline),
               title: Text("About Skycast"),
-              subtitle: Text("Static UI demo for assignment requirements."),
+              subtitle: Text("Static UI demo."),
             ),
           ),
         ],
       ),
 
-      // ✅ Bottom nav
       bottomNavigationBar: NavigationBar(
-        selectedIndex: 3, // Home=0, Forecast=1, Saved=2, Settings=3
+        selectedIndex: 3,
         onDestinationSelected: (index) {
           if (index == 3) return;
 
